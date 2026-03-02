@@ -20,6 +20,7 @@ class Basics extends Phaser.Scene {
 
         // add sprites
         let tomato = this.add.sprite(centerX, centerY, 'fruitandveg', 'tomato')
+        let verygoodpear = this.add.sprite(64, 64, 'fruitandveg', 'pear');
 
         // add text
         this.instructionText = this.add.bitmapText(centerX, centerY, 'gem_font', '', 24).setOrigin(0.5)
@@ -48,6 +49,47 @@ class Basics extends Phaser.Scene {
                 this.instructionText.text = 'Tomato tween complete!'
             }
         })
+
+
+        // create tween chain
+        let pearTweenChain = this.tweens.chain({
+            targets: verygoodpear,
+            loop: 1,
+            pause: true,
+            tweens: [
+                {
+                    x: w - 64,
+                    alpha: 0.5,
+                    angle: 90,
+                    duration: 500,
+                    ease:'Bounce.easeOut'
+                },
+                {
+                    y: h - 64,
+                    angle: 180,
+                    duration: 1000,
+                    ease: 'Sine.easeOut'
+                },
+                {
+                    x: 64,
+                    alpha: 1,
+                    angle: -90,
+                    duration: 1500
+                },
+                {
+                    y: 64,
+                    angle: 0,
+                    durtaion: 1000
+                }
+            ]
+        })
+
+        // add mouse input listener to start tween chain
+        this.input.on('pointerdown', () => {
+            verygoodpear.setAngle(0);
+            verygoodpear.setPosition(64, 64);
+            pearTweenChain.restart();
+        });
 
         // enable scene reload key
         this.reload = this.input.keyboard.addKey('R')
